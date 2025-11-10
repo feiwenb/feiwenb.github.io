@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动转换配置-绯闻（转换页）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 15px; 
+            background: #f0f7ff; 
+            position: relative; 
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .watermark {
+            position: absolute;
+            font-size: 28px;
+            font-weight: bold;
+            color: rgba(59, 130, 246, 0.15);
+            z-index: 0;
+            user-select: none;
+            pointer-events: none;
+            animation: float 5s linear infinite;
+        }
+        .watermark1 { top: 8%; left: 3%; animation-delay: 0s; }
+        .watermark2 { top: 20%; right: 5%; animation-delay: 0.5s; }
+        .watermark3 { top: 35%; left: 10%; animation-delay: 1s; }
+        .watermark4 { top: 45%; right: 12%; animation-delay: 1.5s; }
+        .watermark5 { top: 60%; left: 18%; animation-delay: 2s; }
+        .watermark6 { top: 75%; right: 8%; animation-delay: 2.5s; }
+        .watermark7 { bottom: 15%; left: 25%; animation-delay: 3s; }
+        .watermark8 { top: 15%; left: 40%; animation-delay: 3.5s; }
+        .watermark9 { bottom: 25%; right: 20%; animation-delay: 4s; }
+        .watermark10 { top: 55%; left: 30%; animation-delay: 4.5s; }
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -10px) rotate(5deg); }
+            50% { transform: translate(0, 10px) rotate(0deg); }
+            75% { transform: translate(-10px, -5px) rotate(-5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .page-title { 
+            text-align: center; 
+            color: #2563eb; 
+            margin-bottom: 20px; 
+            font-size: 20px; 
+            font-weight: bold; 
+            position: relative; 
+            z-index: 1;
+        }
+        .back-btn {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+        .module { 
+            background: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 6px rgba(59, 130, 246, 0.08); 
+            margin-bottom: 15px; 
+            max-width: 500px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            position: relative; 
+            z-index: 1;
+        }
+        .module-title { 
+            color: #2563eb; 
+            font-size: 16px; 
+            font-weight: bold; 
+            margin-bottom: 12px; 
+            padding-bottom: 6px; 
+            border-bottom: 1px solid #dbeafe; 
+        }
+        .input-group { margin-bottom: 12px; }
+        label { 
+            display: block; 
+            margin-bottom: 5px; 
+            color: #1d4ed8; 
+            font-weight: 500; 
+            font-size: 13px; 
+        }
+        textarea { 
+            width: 100%; 
+            padding: 8px; 
+            border: 1px solid #bfdbfe; 
+            border-radius: 5px; 
+            resize: vertical; 
+            min-height: 100px; 
+            font-size: 12px; 
+            background: #f9fafb; 
+        }
+        .tip { 
+            font-size: 10px; 
+            color: #60a5fa; 
+            margin-top: 3px; 
+            white-space: pre-wrap; 
+        }
+        button { 
+            width: 100%; 
+            padding: 9px; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 14px; 
+            cursor: pointer; 
+            margin-top: 8px; 
+        }
+        .convert-btn { background: #3b82f6; color: white; }
+        .convert-btn:hover { background: #2563eb; }
+        .copy-btn { background: #60a5fa; color: white; }
+        .copy-btn:hover { background: #3b82f6; }
+        .clear-btn { background: #93c5fd; color: white; }
+        .clear-btn:hover { background: #60a5fa; }
+        .format-option { 
+            display: flex; 
+            align-items: center; 
+            margin-bottom: 6px; 
+            font-size: 12px; 
+        }
+        .format-option input { 
+            margin-right: 6px; 
+            accent-color: #3b82f6; 
+        }
+        .format-option label { 
+            margin: 0; 
+            font-weight: normal; 
+            cursor: pointer; 
+            color: #1e40af; 
+        }
+        #result { 
+            padding: 10px; 
+            background: #f9fafb; 
+            border-radius: 5px; 
+            min-height: 70px; 
+            white-space: pre-wrap; 
+            font-size: 12px; 
+            color: #1e3a8a; 
+            border: 1px solid #dbeafe; 
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark watermark1">绯闻</div>
+    <div class="watermark watermark2">绯闻</div>
+    <div class="watermark watermark3">绯闻</div>
+    <div class="watermark watermark4">绯闻</div>
+    <div class="watermark watermark5">绯闻</div>
+    <div class="watermark watermark6">绯闻</div>
+    <div class="watermark watermark7">绯闻</div>
+    <div class="watermark watermark8">绯闻</div>
+    <div class="watermark watermark9">绯闻</div>
+    <div class="watermark watermark10">绯闻</div>
+
+    <a href="index.html" class="back-btn">← 返回首页</a>
+    <h1 class="page-title">自动转换配置-绯闻（转换页）</h1>
+
+    <div class="module">
+        <div class="module-title">原皮数据</div>
+        <div class="input-group">
+            <label for="originalSkin">粘贴原始数据（ID--ID--名称--编码）</label>
+            <textarea id="originalSkin" placeholder="101004067 -- 101004067 -- M416-糯团青竹 -- 0x1234567
+100406701 -- 100406701 -- M416-糯团青竹(枪口) -- 0x1234568"></textarea>
+            <div class="tip">提示：直接粘贴，无需修改格式</div>
+        </div>
+        <button class="clear-btn" onclick="clearInput('originalSkin')">清空</button>
+    </div>
+
+    <div class="module">
+        <div class="module-title">美化数据</div>
+        <div class="input-group">
+            <label for="beautifiedSkin">粘贴原始数据（与原皮对应）</label>
+            <textarea id="beautifiedSkin" placeholder="101004018 -- 101004018 -- M416-星际漫游 -- 0x1FE0BFD
+100401801 -- 100401801 -- M416-星际漫游(枪口) -- 0x1FE0BFE"></textarea>
+            <div class="tip">提示：行数、顺序需和原皮一致</div>
+        </div>
+        <button class="clear-btn" onclick="clearInput('beautifiedSkin')">清空</button>
+    </div>
+
+    <div class="module">
+        <div class="module-title">格式选择</div>
+        <div class="format-option">
+            <input type="radio" name="targetFormat" id="format1" checked>
+            <label for="format1">格式1：[ID1,ID2],#名称1=名称2</label>
+        </div>
+        <div class="format-option">
+            <input type="radio" name="targetFormat" id="format2">
+            <label for="format2">格式2：[ID1,ID2]#名称1=名称2</label>
+        </div>
+        <div class="format-option">
+            <input type="radio" name="targetFormat" id="format3">
+            <label for="format3">格式3：ID1 ID2（仅ID）</label>
+        </div>
+    </div>
+
+    <div class="module">
+        <button class="convert-btn" onclick="convert()">批量转换</button>
+    </div>
+
+    <div class="module">
+        <div class="module-title">转换结果</div>
+        <div id="result"></div>
+        <button class="copy-btn" onclick="copyResult()">复制结果</button>
+        <button class="clear-btn" onclick="clearResult()" style="margin-top: 6px;">清空</button>
+    </div>
+
+    <script>
+        function parseRawData(line) {
+            const parts = line.split(' -- ').map(part => part.trim()).filter(part => part);
+            if (parts.length !== 4) return null;
+            return { id: parts[0], name: parts[2] };
+        }
+
+        function convert() {
+            const originalInput = document.getElementById('originalSkin').value.trim();
+            const beautifiedInput = document.getElementById('beautifiedSkin').value.trim();
+
+            if (!originalInput || !beautifiedInput) {
+                document.getElementById('result').textContent = "原皮和美化皮数据不能为空！";
+                return;
+            }
+
+            const originalLines = originalInput.split('\n').filter(line => line.trim());
+            const beautifiedLines = beautifiedInput.split('\n').filter(line => line.trim());
+
+            if (originalLines.length !== beautifiedLines.length) {
+                document.getElementById('result').textContent = `行数不匹配！原皮${originalLines.length}

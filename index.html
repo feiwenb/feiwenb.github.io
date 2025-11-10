@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动转换配置-绯闻（首页）</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f0f7ff; 
+            position: relative; 
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        .watermark {
+            position: absolute;
+            font-size: 30px;
+            font-weight: bold;
+            color: rgba(59, 130, 246, 0.15);
+            z-index: 0;
+            user-select: none;
+            pointer-events: none;
+            animation: float 5s linear infinite;
+        }
+        .watermark1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .watermark2 { top: 30%; right: 8%; animation-delay: 0.5s; }
+        .watermark3 { top: 50%; left: 12%; animation-delay: 1s; }
+        .watermark4 { top: 70%; right: 15%; animation-delay: 1.5s; }
+        .watermark5 { bottom: 10%; left: 20%; animation-delay: 2s; }
+        .watermark6 { top: 20%; left: 40%; animation-delay: 2.5s; }
+        .watermark7 { bottom: 25%; right: 20%; animation-delay: 3s; }
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, -10px) rotate(5deg); }
+            50% { transform: translate(0, 10px) rotate(0deg); }
+            75% { transform: translate(-10px, -5px) rotate(-5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .home-container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+        .home-title {
+            color: #2563eb;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .home-desc {
+            color: #1e40af;
+            font-size: 14px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .enter-btn {
+            padding: 12px 30px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .enter-btn:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="watermark watermark1">绯闻</div>
+    <div class="watermark watermark2">绯闻</div>
+    <div class="watermark watermark3">绯闻</div>
+    <div class="watermark watermark4">绯闻</div>
+    <div class="watermark watermark5">绯闻</div>
+    <div class="watermark watermark6">绯闻</div>
+    <div class="watermark watermark7">绯闻</div>
+
+    <div class="home-container">
+        <h1 class="home-title">自动转换配置-绯闻</h1>
+        <p class="home-desc">支持原皮/美化皮数据批量转换，三种格式自由选择，粘贴即转，一键复制，操作简单高效～</p>
+        <button class="enter-btn" onclick="location.href='convert.html'">进入转换工具</button>
+    </div>
+
+    <script>
+        window.onload = function() {
+            document.querySelector('.home-container').style.opacity = 0;
+            let opacity = 0;
+            const timer = setInterval(() => {
+                opacity += 0.1;
+                document.querySelector('.home-container').style.opacity = opacity;
+                if (opacity >= 1) clearInterval(timer);
+            }, 30);
+        };
+    </script>
+</body>
+</html>
